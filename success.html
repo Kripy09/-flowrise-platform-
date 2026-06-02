@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowrise Checkout Complete</title>
+  <meta name="description" content="Flowrise checkout completion page for AI front desk platform accounts." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon-invader-128.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/flowrise-product.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Flowrise home">
+        <img class="brand-icon" src="assets/favicon-invader-128.png" width="128" height="128" alt="" aria-hidden="true" />
+        <span class="brand-word"><strong>Flowrise</strong><span>Agency</span></span>
+      </a>
+      <div class="nav-actions">
+        <a class="button button-secondary" href="portal.html">Open portal</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-hero" style="min-height: calc(100svh - 78px); display: grid; align-items: center;">
+    <div class="shell">
+      <p class="kicker">Checkout complete</p>
+      <h1>Your Flowrise account is ready for provisioning.</h1>
+      <p>Next step: connect the number, lead channels, calendar, booking rules, owner summaries, and portal status for your production account.</p>
+      <div class="panel" style="max-width: 640px; margin-top: 28px;" id="checkoutStatus" aria-live="polite">
+        <h2 style="font-size: 22px;">Confirming checkout</h2>
+        <p>Reading the Stripe session so billing can stay connected to this browser.</p>
+      </div>
+      <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <button class="button button-primary" type="button" data-auth="signup">Create your portal login</button>
+        <a class="button button-secondary" href="onboarding.html">Finish launch intake</a>
+        <a class="button button-secondary" href="portal.html">Open portal</a>
+      </div>
+      <p class="privacy" style="margin-top:14px;">Use the same email you paid with — your plan access attaches to that login automatically.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var status = document.getElementById("checkoutStatus");
+      var params = new URLSearchParams(window.location.search);
+      var sessionId = params.get("session_id");
+
+      function update(title, message) {
+        status.textContent = "";
+        var heading = document.createElement("h2");
+        var copy = document.createElement("p");
+        heading.style.fontSize = "22px";
+        heading.textContent = title;
+        copy.textContent = message;
+        status.appendChild(heading);
+        status.appendChild(copy);
+      }
+
+      if (!sessionId) {
+        update("Checkout session not found", "Open this page from Stripe Checkout to connect billing to the portal preview.");
+        return;
+      }
+
+      fetch("/.netlify/functions/get-checkout-session?session_id=" + encodeURIComponent(sessionId))
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok) throw new Error(data.error || "Could not confirm checkout.");
+            return data;
+          });
+        })
+        .then(function (data) {
+          if (data.customer_id) {
+            localStorage.setItem("flowriseStripeCustomerId", data.customer_id);
+          }
+          if (data.id) {
+            localStorage.setItem("flowriseStripeSessionId", data.id);
+          }
+          if (data.subscription_id) {
+            localStorage.setItem("flowriseStripeSubscriptionId", data.subscription_id);
+          }
+          if (data.customer_email) {
+            localStorage.setItem("flowriseCustomerEmail", data.customer_email);
+          }
+          if (data.metadata && data.metadata.flowrise_plan) {
+            localStorage.setItem("flowrisePlan", data.metadata.flowrise_plan);
+          }
+          if (data.metadata && data.metadata.business_name) {
+            localStorage.setItem("flowriseBusinessName", data.metadata.business_name);
+          }
+          var plan = data.metadata && data.metadata.flowrise_plan ? data.metadata.flowrise_plan : "Flowrise";
+          update("Checkout confirmed", "Your " + plan + " account is connected. The billing portal can now open from this browser.");
+        })
+        .catch(function (error) {
+          update("Checkout needs review", error.message || "Stripe checkout could not be confirmed from this browser.");
+        });
+    })();
+  </script>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="assets/flowrise-auth.js" defer></script>
+</body>
+</html>

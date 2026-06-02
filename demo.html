@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowrise AI Front Desk Demo | See It Handle a Real Lead</title>
+  <meta name="description" content="Try an interactive Flowrise walkthrough. Watch the AI recover a missed call, qualify the lead, book an appointment, and send an owner summary — step by step." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon-invader-128.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/flowrise-product.css" />
+  <style>
+    /* ── Demo-page-specific overrides ─────────────────────────── */
+    .demo-page-hero {
+      background: #000;
+      color: #fff;
+      padding: 72px 0 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .demo-page-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .demo-page-hero h1 {
+      font-size: clamp(38px, 4.4vw, 60px);
+      line-height: 1;
+      font-weight: 700;
+      max-width: 600px;
+    }
+    .demo-page-hero p {
+      margin-top: 20px;
+      color: rgba(255,255,255,0.7);
+      font-size: 19px;
+      line-height: 1.5;
+      max-width: 520px;
+    }
+    .demo-hero-actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-disclosure {
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+      padding: 18px 20px;
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .demo-disclosure strong {
+      display: block;
+      color: var(--blue-bright);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    /* ── Interactive walkthrough shell ────────────────────────── */
+    .demo-walkthrough {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .demo-phone {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 640px;
+    }
+    .phone-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fafbfc;
+    }
+    .phone-bar-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .phone-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+    .phone-clinic-name {
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .phone-clinic-state {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #25c77a;
+      flex: 0 0 auto;
+    }
+    .channel-tag {
+      background: var(--paper-soft);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+    }
+    .phone-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+    .dm {
+      max-width: 86%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dm.customer { align-self: flex-end; align-items: flex-end; }
+    .dm.ai { align-self: flex-start; }
+    .dm .bubble {
+      border-radius: 14px 14px 14px 4px;
+      padding: 11px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--paper-soft);
+      color: #22262e;
+    }
+    .dm.customer .bubble {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 14px 14px 4px 14px;
+    }
+    .dm .dm-time {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .dm.typing .bubble {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 13px 14px;
+    }
+    .dm.typing .bubble i {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #90959e;
+      animation: dotblink 1s infinite;
+    }
+    .dm.typing .bubble i:nth-child(2) { animation-delay: .15s; }
+    .dm.typing .bubble i:nth-child(3) { animation-delay: .3s; }
+    @keyframes dotblink {
+      0%, 80%, 100% { opacity: .3; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
+    }
+    .phone-response {
+      border-top: 1px solid var(--line);
+      min-height: 116px;
+      padding: 14px 16px 12px;
+    }
+    .response-label {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .choice-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .demo-choice, .demo-slot {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.35;
+      padding: 9px 14px;
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+      text-align: left;
+    }
+    .demo-choice:hover, .demo-slot:hover {
+      background: var(--paper-soft);
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .demo-choice:focus-visible, .demo-slot:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+    .demo-slot {
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+    }
+    .demo-slot small { color: var(--muted); font-weight: 600; }
+    .slot-grid { display: grid; gap: 7px; width: 100%; }
+    .demo-success {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef7ef;
+      border-radius: 8px;
+      color: #1f6135;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 11px 13px;
+    }
+    .demo-success .checkmark {
+      width: 18px;
+      height: 18px;
+      background: #25c77a;
+      border-radius: 50%;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex: 0 0 auto;
+    }
+    .phone-footer {
+      border-top: 1px solid var(--line);
+      padding: 12px 16px 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .phone-footer .button { flex: 1; min-height: 46px; font-size: 13px; }
+
+    /* ── Workflow panel ────────────────────────────────────────── */
+    .demo-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .workflow-panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 16px 44px rgba(8,9,11,0.06);
+      overflow: hidden;
+    }
+    .workflow-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .workflow-head h2 {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .stage-badge {
+      background: var(--paper-soft);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      white-space: nowrap;
+    }
+    .stage-badge.confirmed {
+      background: #eef7ef;
+      color: #1f6135;
+    }
+    .workflow-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    /* timeline steps */
+    .event-list {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: grid; gap: 0;
+    }
+    .event-item {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 12px;
+      min-height: 66px;
+      position: relative;
+    }
+    .event-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 9px; top: 20px;
+      width: 1px;
+      height: calc(100% - 20px);
+      background: var(--line);
+    }
+    .event-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #fff;
+      margin-top: 2px;
+      position: relative; z-index: 1;
+    }
+    .event-item.active .event-dot { border: 4px solid var(--ink); }
+    .event-item.done .event-dot {
+      background: var(--ink); border-color: var(--ink);
+      color: #fff; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .event-item.queued .event-dot { background: #eef7ef; border-color: #25c77a; }
+    .event-item.pending .event-dot { opacity: 0.5; }
+    .event-title { font-size: 13px; font-weight: 900; }
+    .event-detail { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+    .event-item.pending .event-title,
+    .event-item.pending .event-detail { color: #a0a5b0; }
+    .event-item.queued .event-title { color: #1f6135; }
+
+    /* appointment card */
+    .appt-card {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+    }
+    .appt-label {
+      font-size: 11px; font-weight: 900;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .appt-empty {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .appt-confirmed { display: none; }
+    .appt-confirmed.show { display: block; }
+    .appt-confirmed-badge {
+      display: flex; align-items: center; gap: 7px;
+      color: #1f6135; font-size: 13px; font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .appt-confirmed-badge span {
+      width: 18px; height: 18px;
+      background: #25c77a; border-radius: 50%;
+      color: #fff; font-size: 11px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .appt-name { font-size: 19px; font-weight: 700; margin-bottom: 3px; }
+    .appt-fictional { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+    .appt-fields { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 10px; }
+    .appt-field-label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 900; display: block; margin-bottom: 2px; }
+    .appt-field-value { font-size: 13px; font-weight: 800; color: var(--ink); }
+    .appt-handoff { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+    /* owner summary panel */
+    .owner-summary-panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0a0d12;
+      color: #fff;
+      overflow: hidden;
+    }
+    .owner-summary-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .owner-summary-head h3 {
+      font-size: 15px; font-weight: 900; color: #fff;
+    }
+    .summary-live {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 11px; font-weight: 900; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .summary-live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 4px rgba(47,130,255,0.18);
+    }
+    .owner-summary-rows { padding: 16px 20px; display: grid; gap: 12px; }
+    .owner-row {
+      display: grid; grid-template-columns: 110px 1fr; gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 12px;
+    }
+    .owner-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .owner-row-key {
+      font-size: 11px; font-weight: 900; text-transform: uppercase;
+      color: var(--blue-bright);
+    }
+    .owner-row-val { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.45; }
+
+    /* next step banner */
+    .demo-next {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 26px 28px;
+      box-shadow: 0 16px 44px rgba(8,9,11,0.06);
+    }
+    .demo-next h2 { font-size: 22px; line-height: 1.15; }
+    .demo-next p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .demo-next-actions { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+
+    /* responsive */
+    @media (max-width: 960px) {
+      .demo-page-hero-inner { grid-template-columns: 1fr; }
+      .demo-walkthrough { grid-template-columns: 1fr; }
+      .demo-phone { height: 600px; }
+      .workflow-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .demo-page-hero { padding: 52px 0 44px; }
+      .demo-phone { height: 570px; }
+      .demo-next { flex-direction: column; align-items: stretch; }
+      .demo-next-actions { flex-direction: column; }
+      .demo-next-actions .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dm.typing .bubble i { animation: none; opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Flowrise Agency home">
+        <img class="brand-icon" src="assets/favicon-invader-128.png" width="128" height="128" alt="" aria-hidden="true" />
+        <span class="brand-word"><strong>Flowrise</strong><span>Agency</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="demo.html" aria-current="page">Demo</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="portal.html">Portal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="button button-ghost" href="login.html">Login</a>
+        <a class="button button-secondary" href="register.html">Create account</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="demo-page-hero" aria-labelledby="demo-hero-title">
+      <div class="shell demo-page-hero-inner">
+        <div>
+          <p class="kicker">Interactive walkthrough</p>
+          <h1 id="demo-hero-title">Watch the AI recover a missed lead and book the appointment.</h1>
+          <p>Step through a realistic conversation: a customer reaches out, the AI qualifies their need, books a slot, and sends the owner a clean summary — no human needed.</p>
+          <div class="demo-hero-actions">
+            <a class="button button-primary" href="#walkthrough">Start the walkthrough</a>
+            <a class="button button-ghost button-secondary" href="pricing.html">View plans</a>
+          </div>
+        </div>
+        <div class="demo-disclosure">
+          <strong>Demo only</strong>
+          All names, messages, times, and appointment details in this walkthrough are fictional and illustrative. No customer data is collected or stored.
+        </div>
+      </div>
+    </section>
+
+    <!-- Walkthrough -->
+    <section id="walkthrough" class="section" aria-labelledby="walkthrough-title">
+      <div class="shell">
+        <div class="section-head" style="max-width:760px;">
+          <p class="kicker">Live interaction</p>
+          <h2 id="walkthrough-title">A missed inquiry handled in under 2 minutes.</h2>
+          <p style="margin-top:14px;color:var(--muted);font-size:17px;line-height:1.6;">Use the buttons below the chat to step through the conversation. Watch the workflow panel update and the owner summary build in real time.</p>
+        </div>
+
+        <div class="demo-walkthrough">
+          <!-- Phone / chat panel -->
+          <div class="demo-phone">
+            <div class="phone-bar">
+              <div class="phone-bar-id">
+                <div class="phone-avatar" aria-hidden="true">BD</div>
+                <div>
+                  <div class="phone-clinic-name">Bright Dental</div>
+                  <div class="phone-clinic-state">
+                    <span class="online-dot" aria-hidden="true"></span>
+                    AI receptionist active
+                  </div>
+                </div>
+              </div>
+              <span class="channel-tag">SMS recovery</span>
+            </div>
+
+            <div class="phone-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Fictional AI receptionist conversation"></div>
+
+            <div class="phone-response">
+              <div class="response-label" id="responseLabel">Next step</div>
+              <div class="choice-grid" id="choiceArea"></div>
+            </div>
+
+            <div class="phone-footer">
+              <button type="button" class="button button-dark" id="startBtn">Start demo</button>
+              <button type="button" class="button button-secondary" id="resetBtn">Reset</button>
+            </div>
+          </div>
+
+          <!-- Workflow + summary column -->
+          <div class="demo-workflow">
+            <!-- Steps -->
+            <div class="workflow-panel">
+              <div class="workflow-head">
+                <h2>Lead workflow</h2>
+                <span class="stage-badge" id="stageBadge">Ready</span>
+              </div>
+              <div class="workflow-body">
+                <ol class="event-list" aria-label="Lead recovery steps">
+                  <li class="event-item active" data-event="lead">
+                    <span class="event-dot" aria-hidden="true"></span>
+                    <div>
+                      <div class="event-title">Missed call captured</div>
+                      <div class="event-detail">Incoming missed call logged</div>
+                    </div>
+                  </li>
+                  <li class="event-item pending" data-event="reply">
+                    <span class="event-dot" aria-hidden="true"></span>
+                    <div>
+                      <div class="event-title">AI replied via SMS</div>
+                      <div class="event-detail">Instant follow-up sent</div>
+                    </div>
+                  </li>
+                  <li class="event-item pending" data-event="qualify">
+                    <span class="event-dot" aria-hidden="true"></span>
+                    <div>
+                      <div class="event-title">Intent qualified</div>
+                      <div class="event-detail">Service and urgency confirmed</div>
+                    </div>
+                  </li>
+                  <li class="event-item pending" data-event="booking">
+                    <span class="event-dot" aria-hidden="true"></span>
+                    <div>
+                      <div class="event-title">Appointment booked</div>
+                      <div class="event-detail">Slot reserved in calendar</div>
+                    </div>
+                  </li>
+                  <li class="event-item pending" data-event="confirm">
+                    <span class="event-dot" aria-hidden="true"></span>
+                    <div>
+                      <div class="event-title">Confirmation queued</div>
+                      <div class="event-detail">SMS + 24-hr reminder</div>
+                    </div>
+                  </li>
+                </ol>
+
+                <div class="appt-card" aria-live="polite">
+                  <div class="appt-label">Appointment summary</div>
+                  <p class="appt-empty" id="apptEmpty">Select a time slot in the demo to see a fictional booking confirmation here.</p>
+                  <div class="appt-confirmed" id="apptConfirmed">
+                    <div class="appt-confirmed-badge">
+                      <span aria-hidden="true">&#10003;</span>
+                      Appointment confirmed
+                    </div>
+                    <div class="appt-name">Taylor M.</div>
+                    <div class="appt-fictional">Fictional customer · illustrative only</div>
+                    <div class="appt-fields">
+                      <div>
+                        <span class="appt-field-label">Visit type</span>
+                        <span class="appt-field-value">Dental consultation</span>
+                      </div>
+                      <div>
+                        <span class="appt-field-label">Time</span>
+                        <span class="appt-field-value" id="chosenTime"></span>
+                      </div>
+                      <div>
+                        <span class="appt-field-label">Contact</span>
+                        <span class="appt-field-value">SMS confirmation sent</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="appt-handoff">Questions requiring clinical judgment are always routed to staff.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Owner summary panel -->
+            <div class="owner-summary-panel">
+              <div class="owner-summary-head">
+                <h3>Owner summary</h3>
+                <span class="summary-live"><span class="summary-live-dot" aria-hidden="true"></span>Updates live</span>
+              </div>
+              <div class="owner-summary-rows" id="ownerRows">
+                <div class="owner-row">
+                  <span class="owner-row-key">Status</span>
+                  <span class="owner-row-val" id="sumStatus">Waiting — start demo above</span>
+                </div>
+                <div class="owner-row">
+                  <span class="owner-row-key">Need</span>
+                  <span class="owner-row-val" id="sumNeed">—</span>
+                </div>
+                <div class="owner-row">
+                  <span class="owner-row-key">Source</span>
+                  <span class="owner-row-val" id="sumSource">—</span>
+                </div>
+                <div class="owner-row">
+                  <span class="owner-row-key">Next step</span>
+                  <span class="owner-row-val" id="sumNext">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it compares -->
+    <section class="section section-alt" aria-labelledby="how-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">What you just saw</p>
+          <h2 id="how-title">Every channel. The same disciplined flow.</h2>
+          <p>The demo shows SMS recovery, but Flowrise runs the same qualify-book-summarise loop across calls, WhatsApp, website chat, and Instagram DMs — all from one configured account.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;" class="how-grid">
+          <div style="border:1px solid var(--line);border-radius:8px;background:#fff;padding:24px;box-shadow:0 16px 44px rgba(8,9,11,0.06);">
+            <p class="kicker" style="margin-bottom:10px;">Step 1</p>
+            <strong style="font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;line-height:1.2;display:block;margin-bottom:10px;">Lead arrives</strong>
+            <p style="color:var(--muted);font-size:14px;line-height:1.55;">A call is missed, a DM lands, or a visitor opens chat. Flowrise captures it instantly, no matter what time it is.</p>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:8px;background:#fff;padding:24px;box-shadow:0 16px 44px rgba(8,9,11,0.06);">
+            <p class="kicker" style="margin-bottom:10px;">Step 2</p>
+            <strong style="font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;line-height:1.2;display:block;margin-bottom:10px;">AI qualifies and books</strong>
+            <p style="color:var(--muted);font-size:14px;line-height:1.55;">The AI asks the right questions, follows your business rules, and books the slot — or flags for staff if something needs a human decision.</p>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:8px;background:#fff;padding:24px;box-shadow:0 16px 44px rgba(8,9,11,0.06);">
+            <p class="kicker" style="margin-bottom:10px;">Step 3</p>
+            <strong style="font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;line-height:1.2;display:block;margin-bottom:10px;">Owner gets the summary</strong>
+            <p style="color:var(--muted);font-size:14px;line-height:1.55;">Before your phone rings again you have: source, service requested, urgency, appointment status, and the recommended next action.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" aria-label="Get started with Flowrise">
+      <div class="shell">
+        <div class="demo-next">
+          <div>
+            <h2>Want this mapped to your business?</h2>
+            <p>Book a free 15-minute call. We will show which leads are slipping and which plan makes sense.</p>
+          </div>
+          <div class="demo-next-actions">
+            <a class="button button-dark" href="index.html#book">Book a free demo</a>
+            <a class="button button-secondary" href="pricing.html">See plans &amp; pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <div>&copy; 2026 Flowrise Agency. AI front desk systems for clinics and local businesses.</div>
+      <a href="index.html#book">Book a free demo</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var state = 0;
+    var selectedTime = "";
+    var selectedPref = "";
+
+    var chatMessages = document.getElementById("chatMessages");
+    var choiceArea = document.getElementById("choiceArea");
+    var responseLabel = document.getElementById("responseLabel");
+    var startBtn = document.getElementById("startBtn");
+    var resetBtn = document.getElementById("resetBtn");
+    var stageBadge = document.getElementById("stageBadge");
+    var apptEmpty = document.getElementById("apptEmpty");
+    var apptConfirmed = document.getElementById("apptConfirmed");
+    var chosenTime = document.getElementById("chosenTime");
+    var sumStatus = document.getElementById("sumStatus");
+    var sumNeed = document.getElementById("sumNeed");
+    var sumSource = document.getElementById("sumSource");
+    var sumNext = document.getElementById("sumNext");
+
+    var eventEls = {
+      lead: document.querySelector('[data-event="lead"]'),
+      reply: document.querySelector('[data-event="reply"]'),
+      qualify: document.querySelector('[data-event="qualify"]'),
+      booking: document.querySelector('[data-event="booking"]'),
+      confirm: document.querySelector('[data-event="confirm"]')
+    };
+
+    var slots = [
+      { label: "Tomorrow — 10:30 AM", duration: "45 min" },
+      { label: "Tomorrow — 2:00 PM", duration: "45 min" },
+      { label: "Thu — 4:30 PM", duration: "45 min" }
+    ];
+
+    var replyTimer = null;
+
+    function setEvent(name, status) {
+      var el = eventEls[name];
+      if (!el) return;
+      el.className = "event-item " + status;
+      var dot = el.querySelector(".event-dot");
+      dot.textContent = status === "done" ? "✓" : "";
+    }
+
+    function addBubble(role, text, time) {
+      var wrapper = document.createElement("div");
+      var bub = document.createElement("div");
+      var ts = document.createElement("span");
+      wrapper.className = "dm " + role;
+      bub.className = "bubble";
+      bub.textContent = text;
+      ts.className = "dm-time";
+      ts.textContent = time;
+      wrapper.appendChild(bub);
+      wrapper.appendChild(ts);
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function addTyping() {
+      var wrapper = document.createElement("div");
+      var bub = document.createElement("div");
+      wrapper.className = "dm ai typing";
+      bub.className = "bubble";
+      bub.setAttribute("aria-label", "AI receptionist is composing a reply");
+      for (var i = 0; i < 3; i++) bub.appendChild(document.createElement("i"));
+      wrapper.appendChild(bub);
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function clearTyping() {
+      var typing = chatMessages.querySelector(".dm.typing");
+      if (typing) chatMessages.removeChild(typing);
+    }
+
+    function makeChoice(label, cb) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "demo-choice";
+      btn.textContent = label;
+      btn.addEventListener("click", cb);
+      return btn;
+    }
+
+    function makeSlot(label, duration, cb) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "demo-slot";
+      var small = document.createElement("small");
+      btn.appendChild(document.createTextNode(label));
+      small.textContent = duration;
+      btn.appendChild(small);
+      btn.addEventListener("click", cb);
+      return btn;
+    }
+
+    function updateSummary(status, need, source, next) {
+      sumStatus.textContent = status;
+      sumNeed.textContent = need || "—";
+      sumSource.textContent = source || "—";
+      sumNext.textContent = next || "—";
+    }
+
+    function updateTimeline(active) {
+      var order = ["lead", "reply", "qualify", "booking", "confirm"];
+      var idx = order.indexOf(active);
+      order.forEach(function (key, i) {
+        if (i < idx) setEvent(key, "done");
+        else if (i === idx) setEvent(key, "active");
+        else setEvent(key, "pending");
+      });
+    }
+
+    function render() {
+      choiceArea.innerHTML = "";
+      startBtn.disabled = state !== 0;
+      startBtn.style.opacity = state !== 0 ? "0.44" : "1";
+      startBtn.style.cursor = state !== 0 ? "default" : "pointer";
+
+      if (state === 0) {
+        stageBadge.textContent = "Ready";
+        stageBadge.className = "stage-badge";
+        responseLabel.textContent = "Next step";
+        var idle = document.createElement("p");
+        idle.style.cssText = "color:var(--muted);font-size:13px;line-height:1.55;padding:2px 0;";
+        idle.textContent = "Press Start demo to simulate a missed call and watch the AI respond.";
+        choiceArea.appendChild(idle);
+        updateTimeline("lead");
+        updateSummary("Waiting — start demo above");
+        apptEmpty.style.display = "";
+        apptConfirmed.className = "appt-confirmed";
+      }
+
+      if (state === 1) {
+        stageBadge.textContent = "Replying";
+        stageBadge.className = "stage-badge";
+        updateTimeline("reply");
+        responseLabel.textContent = "AI receptionist";
+        var composing = document.createElement("div");
+        composing.className = "demo-success";
+        composing.innerHTML = '<span class="checkmark" aria-hidden="true">&#10003;</span>Composing instant SMS reply...';
+        choiceArea.appendChild(composing);
+        updateSummary("Missed call captured", "Unknown — qualifying", "Phone call (missed)", "AI sent instant reply");
+      }
+
+      if (state === 2) {
+        stageBadge.textContent = "Qualifying";
+        stageBadge.className = "stage-badge";
+        updateTimeline("qualify");
+        responseLabel.textContent = "How does Taylor reply?";
+        choiceArea.appendChild(makeChoice("Need a consultation", function () { selectPref("Consultation"); }));
+        choiceArea.appendChild(makeChoice("Just a cleaning", function () { selectPref("Routine cleaning"); }));
+        choiceArea.appendChild(makeChoice("It is urgent — tooth pain", function () { selectPref("Emergency — tooth pain"); }));
+        updateSummary("AI replied — waiting for intent", "Awaiting service request", "Missed call — SMS recovery", "Qualify service type");
+      }
+
+      if (state === 3) {
+        stageBadge.textContent = "Finding time";
+        stageBadge.className = "stage-badge";
+        updateTimeline("booking");
+        responseLabel.textContent = "Choose an available time";
+        var grid = document.createElement("div");
+        grid.className = "slot-grid";
+        slots.forEach(function (s) {
+          grid.appendChild(makeSlot(s.label, s.duration, function () { confirmSlot(s.label); }));
+        });
+        choiceArea.appendChild(grid);
+        updateSummary("Lead qualified", selectedPref, "Missed call — SMS recovery", "Pick appointment slot");
+      }
+
+      if (state === 4) {
+        stageBadge.textContent = "Confirmed";
+        stageBadge.className = "stage-badge confirmed";
+        updateTimeline("confirm");
+        setEvent("confirm", "queued");
+        responseLabel.textContent = "Booking complete";
+        var done = document.createElement("div");
+        done.className = "demo-success";
+        done.innerHTML = '<span class="checkmark" aria-hidden="true">&#10003;</span>Confirmation &amp; reminder queued — owner summary sent';
+        choiceArea.appendChild(done);
+        updateSummary("Appointment booked", selectedPref, "Missed call — SMS recovery", "Owner received summary ✓");
+        apptEmpty.style.display = "none";
+        chosenTime.textContent = selectedTime;
+        apptConfirmed.className = "appt-confirmed show";
+      }
+    }
+
+    function startDemo() {
+      if (state !== 0) return;
+      chatMessages.innerHTML = "";
+      addBubble("ai", "Hi, this is Bright Dental. Looks like we missed your call — how can I help?", "9:41 PM");
+      state = 1;
+      render();
+      addTyping();
+      clearTimeout(replyTimer);
+      replyTimer = setTimeout(function () {
+        clearTyping();
+        addBubble("customer", "Hi yes — I need to book an appointment.", "9:41 PM");
+        addBubble("ai", "Of course. Are you looking for a routine cleaning, a consultation, or something more urgent?", "9:41 PM");
+        state = 2;
+        render();
+      }, 900);
+    }
+
+    function selectPref(pref) {
+      selectedPref = pref;
+      addBubble("customer", pref, "9:42 PM");
+      state = 3;
+      render();
+      addTyping();
+      clearTimeout(replyTimer);
+      replyTimer = setTimeout(function () {
+        clearTyping();
+        addBubble("ai", "Got it. I have a few openings. Which time works best for you?", "9:42 PM");
+        render();
+      }, 700);
+    }
+
+    function confirmSlot(time) {
+      selectedTime = time;
+      addBubble("customer", time + " works for me.", "9:43 PM");
+      addBubble("ai", "Booked — " + time + ". You will get a confirmation text now and a reminder the day before.", "9:43 PM");
+      state = 4;
+      render();
+    }
+
+    function resetDemo() {
+      clearTimeout(replyTimer);
+      state = 0;
+      selectedTime = "";
+      selectedPref = "";
+      chatMessages.innerHTML = "";
+      render();
+    }
+
+    startBtn.addEventListener("click", startDemo);
+    resetBtn.addEventListener("click", resetDemo);
+    render();
+  })();
+  </script>
+</body>
+</html>

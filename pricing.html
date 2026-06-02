@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowrise Pricing | AI Front Desk Plans</title>
+  <meta name="description" content="Flowrise AI front desk plans for clinics and local businesses. Missed-call recovery, instant replies, appointment booking, lead summaries, and portal access. Setup + monthly care." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon-invader-128.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/flowrise-product.css" />
+  <style>
+    .plan-card.featured {
+      position: relative;
+      border-color: var(--ink);
+      box-shadow: 0 28px 90px rgba(8, 9, 11, 0.18);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .savings-flag {
+      display: inline-block;
+      margin-left: 8px;
+      background: rgba(47, 130, 255, 0.12);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .pricing-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: center;
+    }
+    .billing-switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .billing-hint {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    @media (max-width: 760px) {
+      .billing-switch-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Flowrise home">
+        <img class="brand-icon" src="assets/favicon-invader-128.png" width="128" height="128" alt="" aria-hidden="true" />
+        <span class="brand-word"><strong>Flowrise</strong><span>Agency</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="demo.html">Demo</a>
+        <a href="pricing.html" aria-current="page">Pricing</a>
+        <a href="portal.html">Portal</a>
+      </div>
+      <div class="nav-actions">
+        <a class="button button-ghost" href="login.html">Login</a>
+        <a class="button button-secondary" href="register.html">Create account</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="shell page-hero-grid">
+        <div>
+          <p class="kicker">AI front desk pricing</p>
+          <h1>One setup. One monthly rate. A live AI front desk.</h1>
+          <p>Every Flowrise plan includes a done-for-you launch — channel connection, routing rules, booking logic, owner summaries, and portal access. Pick the tier that matches your lead volume.</p>
+        </div>
+        <div class="product-preview" aria-label="Flowrise product dashboard preview">
+          <div class="product-preview-header">
+            <span>Flowrise account</span>
+            <span>Live front desk</span>
+          </div>
+          <div class="portal-shot">
+            <div class="metric-row">
+              <div class="metric"><strong>42</strong><span>Leads captured</span></div>
+              <div class="metric"><strong>18</strong><span>Appointments</span></div>
+              <div class="metric"><strong>12s</strong><span>Avg first reply</span></div>
+            </div>
+            <ul class="timeline">
+              <li><strong>09:41 PM</strong><span>Missed call recovered and qualified</span><span class="status-pill">Booked</span></li>
+              <li><strong>10:08 PM</strong><span>Instagram DM answered with pricing context</span><span class="status-pill">Nurture</span></li>
+              <li><strong>07:12 AM</strong><span>Website chat converted to consultation</span><span class="status-pill">Hot</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">Plans</p>
+          <h2>Setup once. Pay monthly. Keep every lead.</h2>
+          <p>Each plan includes a one-time setup fee billed at activation and a recurring subscription. Quarterly and annual billing reduce your per-month cost.</p>
+        </div>
+
+        <div class="billing-switch-wrap">
+          <div class="billing-switch" aria-label="Billing cycle">
+            <button class="is-active" type="button" data-billing="monthly">Monthly</button>
+            <button type="button" data-billing="quarterly">Quarterly</button>
+            <button type="button" data-billing="annual">Annual</button>
+          </div>
+          <span class="billing-hint" aria-live="polite">Switch billing to see quarterly &amp; annual savings</span>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <article class="plan-card"
+            data-price-monthly="$200" data-price-quarterly="$570" data-price-annual="$2,000"
+            data-label-monthly="/month" data-label-quarterly="/quarter" data-label-annual="/year"
+            data-setup="+ $500 setup">
+            <p class="kicker">Starter</p>
+            <h3>Front Desk Starter</h3>
+            <p class="plan-tag">One location or one high-value lead channel. Ideal for a focused missed-call and SMS setup.</p>
+            <div class="price-row"><strong data-plan-price>$200</strong><span data-plan-label>/month</span></div>
+            <p class="setup-note" data-plan-setup>+ $500 setup</p>
+            <ul class="feature-list">
+              <li>Missed-call recovery via SMS</li>
+              <li>Website chat or SMS (one channel)</li>
+              <li>Qualification and lead summary alerts</li>
+              <li>One booking or routing flow</li>
+              <li>Portal status view and billing access</li>
+              <li>Monthly monitoring and care</li>
+            </ul>
+            <button class="button button-dark" type="button" data-checkout-plan="starter">Activate Starter</button>
+          </article>
+
+          <!-- Growth (featured) -->
+          <article class="plan-card featured"
+            data-price-monthly="$350" data-price-quarterly="$997" data-price-annual="$3,500"
+            data-label-monthly="/month" data-label-quarterly="/quarter" data-label-annual="/year"
+            data-setup="+ $750 setup">
+            <span class="popular-badge" aria-label="Most popular plan">Most popular</span>
+            <p class="kicker">Growth</p>
+            <h3>Front Desk Growth</h3>
+            <p class="plan-tag">Calls, SMS, and website chat working together — with appointment booking, qualification, and CRM handoff.</p>
+            <div class="price-row"><strong data-plan-price>$350</strong><span data-plan-label>/month</span></div>
+            <p class="setup-note" data-plan-setup>+ $750 setup</p>
+            <ul class="feature-list">
+              <li>Calls, SMS, and website chat</li>
+              <li>Appointment booking flow (1–2 flows)</li>
+              <li>Qualification and routing rules</li>
+              <li>CRM or inbox handoff</li>
+              <li>Portal activity feed and billing access</li>
+              <li>Weekly tuning during 7-day launch</li>
+            </ul>
+            <button class="button button-primary" type="button" data-checkout-plan="growth">Activate Growth</button>
+          </article>
+
+          <!-- Pro -->
+          <article class="plan-card"
+            data-price-monthly="$600" data-price-quarterly="$1,710" data-price-annual="$6,000"
+            data-label-monthly="/month" data-label-quarterly="/quarter" data-label-annual="/year"
+            data-setup="+ $1,200 setup">
+            <p class="kicker">Pro</p>
+            <h3>Front Desk Pro</h3>
+            <p class="plan-tag">Multi-channel teams: calls, SMS, WhatsApp, web chat, and Instagram DMs — with advanced summaries and reporting.</p>
+            <div class="price-row"><strong data-plan-price>$600</strong><span data-plan-label>/month</span></div>
+            <p class="setup-note" data-plan-setup>+ $1,200 setup</p>
+            <ul class="feature-list">
+              <li>Calls, SMS, WhatsApp, chat, and DMs</li>
+              <li>Multiple booking and routing flows</li>
+              <li>Advanced owner summaries</li>
+              <li>Monthly reporting review call</li>
+              <li>Advanced portal and account visibility</li>
+              <li>Priority launch support</li>
+            </ul>
+            <button class="button button-dark" type="button" data-checkout-plan="pro">Activate Pro</button>
+          </article>
+        </div>
+
+        <p class="pricing-note">All plans billed in USD. Setup fee is charged once at activation. Subscription renews on your chosen cycle. Cancel anytime before next billing date.</p>
+        <p class="checkout-message" data-checkout-message></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker">Compare plans</p>
+          <h2>What each plan includes at a glance.</h2>
+          <p>All plans share the same 7-day launch path, portal access, monthly care, and checkout flow. The difference is channel count and workflow depth.</p>
+        </div>
+        <div class="compare-grid" role="table" aria-label="Flowrise plan comparison">
+          <div class="compare-head" role="columnheader">Feature</div>
+          <div class="compare-head" role="columnheader">Starter</div>
+          <div class="compare-head" role="columnheader">Growth</div>
+          <div class="compare-head" role="columnheader">Pro</div>
+
+          <div>Lead channels</div><div>1–2</div><div>3 core channels</div><div>5 channels</div>
+          <div>Booking flows</div><div>1</div><div>1–2 flows</div><div>Multiple flows</div>
+          <div>Qualification &amp; routing</div><div>Basic</div><div>Full rules</div><div>Advanced rules</div>
+          <div>Owner summaries</div><div>Standard alerts</div><div>Detailed handoff</div><div>Advanced + reporting</div>
+          <div>Launch support</div><div>7-day setup</div><div>7-day + weekly tuning</div><div>Priority launch</div>
+          <div>Portal visibility</div><div>Status view</div><div>Activity + billing</div><div>Advanced account view</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="shell">
+        <div class="section-head" style="max-width:740px;">
+          <p class="kicker">Not sure which plan?</p>
+          <h2>Book a free 15-minute demo first.</h2>
+          <p>We will map your lead channels, show what the AI would handle, and recommend the right plan before you activate anything.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="button button-dark" href="index.html#book">Book a free demo</a>
+          <a class="button button-secondary" href="demo.html">See an interactive walkthrough</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <div>&copy; 2026 Flowrise Agency. AI front desk systems for clinics and local businesses.</div>
+      <a href="index.html#book">Book a free demo</a>
+    </div>
+  </footer>
+
+  <script src="assets/flowrise-commerce.js" defer></script>
+</body>
+</html>

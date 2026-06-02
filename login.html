@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowrise Login | Client Portal</title>
+  <meta name="description" content="Flowrise client portal login for AI front desk platform accounts." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon-invader-128.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/flowrise-product.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Flowrise home">
+        <img class="brand-icon" src="assets/favicon-invader-128.png" width="128" height="128" alt="" aria-hidden="true" />
+        <span class="brand-word"><strong>Flowrise</strong><span>Agency</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="pricing.html">Pricing</a>
+        <a href="register.html">Create account</a>
+      </div>
+      <div class="nav-actions">
+        <a class="button button-secondary" href="index.html#book">Book demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-copy" aria-labelledby="login-title">
+      <p class="kicker">Client portal</p>
+      <h1 id="login-title">Your AI front desk should feel like real software.</h1>
+      <p>Clients come back to one place for recovered leads, channel health, launch status, owner summaries, and billing.</p>
+      <div class="product-preview" style="margin-top: 34px;">
+        <div class="product-preview-header"><span>Today</span><span>Front desk active</span></div>
+        <div class="portal-shot">
+          <div class="metric-row">
+            <div class="metric"><strong>9</strong><span>Leads handled</span></div>
+            <div class="metric"><strong>4</strong><span>Booked</span></div>
+            <div class="metric"><strong>0</strong><span>Missed follow-ups</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-form-wrap">
+      <div class="form-panel">
+        <h2>Log in</h2>
+        <p>Sign in to your Flowrise client portal. Access requires an active plan — your owner account has full access.</p>
+        <div class="form-actions">
+          <button class="button button-dark" type="button" data-auth="login">Log in</button>
+          <button class="button button-secondary" type="button" data-auth="signup">Create account</button>
+        </div>
+        <p class="privacy">Secured by Netlify Identity. Portal access is granted to your owner account and to paid plans.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="assets/flowrise-auth.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowrise Client Portal Demo</title>
+  <meta name="description" content="Demo the Flowrise AI front desk client portal with lead activity, booking status, setup progress, channel health, owner summaries, and billing." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon-invader-128.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/flowrise-product.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Flowrise home">
+        <img class="brand-icon" src="assets/favicon-invader-128.png" width="128" height="128" alt="" aria-hidden="true" />
+        <span class="brand-word"><strong>Flowrise</strong><span>Agency</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="pricing.html">Pricing</a>
+        <span data-user-email style="color:#9aa0aa;font-size:14px;"></span>
+      </div>
+      <div class="nav-actions">
+        <button class="button button-secondary" type="button" data-auth="logout">Sign out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="portal-layout">
+    <aside class="portal-sidebar">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/favicon-invader-128.png" width="128" height="128" alt="" aria-hidden="true" />
+        <span class="brand-word"><strong>Flowrise</strong><span>Portal</span></span>
+      </a>
+      <nav aria-label="Portal navigation">
+        <a class="is-active" href="#overview">Overview</a>
+        <a href="#leads">Leads</a>
+        <a href="#channels">Channels</a>
+        <a href="#billing">Billing</a>
+      </nav>
+    </aside>
+
+    <section class="portal-main">
+      <div id="flw-access-banner" role="status" style="display:none;margin:0 0 18px;padding:14px 18px;border:1px solid #c9a227;background:#1c1804;color:#f4e9b8;border-radius:12px;">
+        Your account doesn&rsquo;t have an active plan yet. <a href="pricing.html" style="color:#fff;text-decoration:underline;">Choose a plan</a> to activate your portal. <span style="opacity:.8;">(Owner accounts have full access.)</span>
+      </div>
+      <div class="portal-top">
+        <div>
+          <p class="kicker">Client portal demo</p>
+          <h1>Your AI front desk command center.</h1>
+          <p>Lead recovery, booking status, setup progress, channel health, owner summaries, and billing live in one account view.</p>
+        </div>
+        <a class="button button-dark" href="pricing.html">Choose plan</a>
+      </div>
+
+      <div class="portal-metrics" id="overview">
+        <div class="panel"><strong>42</strong><p>Recovered leads this month</p></div>
+        <div class="panel"><strong>18</strong><p>Booked appointments</p></div>
+        <div class="panel"><strong>12s</strong><p>Average first response</p></div>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel" id="setup">
+          <h2>Launch setup</h2>
+          <p>Complete the onboarding intake so Flowrise can configure services, hours, routing rules, booking logic, channel priority, portal reporting, and summary delivery.</p>
+          <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a class="button button-primary" href="onboarding.html">Finish launch intake</a>
+            <a class="button button-secondary" href="index.html#book">Book launch call</a>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <h3>Provisioning status</h3>
+          <ul class="feature-list">
+            <li>Checkout: connected after payment</li>
+            <li>Billing portal: ready after Stripe customer is attached</li>
+            <li>Business rules: captured in launch intake</li>
+            <li>Channel launch: configured after setup call</li>
+            <li>Portal reporting: included in account setup</li>
+          </ul>
+        </aside>
+
+        <section class="panel" id="leads">
+          <h2>Recent lead activity</h2>
+          <div class="lead-row"><strong>Booked</strong><div>Missed call recovered from Taylor Smith. Consultation booked for 2:30 PM.</div><span>Phone</span></div>
+          <div class="lead-row"><strong>Hot</strong><div>Website visitor asked for pricing and requested a callback after 5 PM.</div><span>Chat</span></div>
+          <div class="lead-row"><strong>Nurture</strong><div>Instagram DM answered with service details and follow-up reminder created.</div><span>DM</span></div>
+          <div class="lead-row"><strong>Review</strong><div>Lead asked a policy question outside the approved answer set.</div><span>SMS</span></div>
+        </section>
+
+        <aside class="panel" id="channels">
+          <h3>Channel health</h3>
+          <p>Calls, SMS, and website chat are active. WhatsApp and Instagram DM are queued for the next launch stage.</p>
+          <ul class="feature-list">
+            <li>Phone calls: active</li>
+            <li>SMS: active</li>
+            <li>Website chat: active</li>
+            <li>Owner summary: active</li>
+            <li>Portal report: active</li>
+          </ul>
+        </aside>
+
+        <section class="panel">
+          <h2>Owner summary format</h2>
+          <p>Name, source, requested service, urgency, budget or timing, appointment state, AI confidence, recommended next step, and staff handoff instructions.</p>
+        </section>
+
+        <aside class="panel" id="billing">
+          <h3>Billing</h3>
+          <p>Stripe Customer Portal handles subscription management once a paid customer ID is attached to the account.</p>
+          <button class="button button-dark" type="button" id="billingPortalButton">Open billing portal</button>
+          <p class="checkout-message" id="billingMessage"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("billingPortalButton").addEventListener("click", async function () {
+      var message = document.getElementById("billingMessage");
+      var customerId = localStorage.getItem("flowriseStripeCustomerId");
+
+      if (!customerId) {
+        message.textContent = "Billing portal needs a completed Stripe checkout in this browser.";
+        message.style.color = "#606672";
+        return;
+      }
+
+      message.textContent = "Opening Stripe billing portal...";
+      message.style.color = "#606672";
+
+      try {
+        var res = await fetch("/.netlify/functions/create-billing-portal-session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ customer_id: customerId })
+        });
+        var data = await res.json().catch(function () { return {}; });
+        if (!res.ok || !data.url) throw new Error(data.error || "Could not open billing portal.");
+        window.location.href = data.url;
+      } catch (error) {
+        message.textContent = error.message || "Could not open billing portal.";
+        message.style.color = "#c02f2f";
+      }
+    });
+  </script>
+  <script>window.FLW_GUARD = true;</script>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="assets/flowrise-auth.js" defer></script>
+</body>
+</html>

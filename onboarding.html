@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowrise Onboarding | AI Front Desk Setup</title>
+  <meta name="description" content="Complete Flowrise AI front desk platform onboarding after checkout." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon-invader-128.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/flowrise-product.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Flowrise home">
+        <img class="brand-icon" src="assets/favicon-invader-128.png" width="128" height="128" alt="" aria-hidden="true" />
+        <span class="brand-word"><strong>Flowrise</strong><span>Agency</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="portal.html">Portal</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <a class="button button-secondary" href="index.html#book">Book launch call</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-copy" aria-labelledby="onboarding-title">
+      <p class="kicker">Paid setup</p>
+      <h1 id="onboarding-title">Give Flowrise the rules your platform needs.</h1>
+      <p>This intake turns checkout into implementation: services, hours, booking links, handoff rules, portal reporting, and the channels that should answer first.</p>
+      <div class="proof-grid">
+        <div class="proof-tile"><strong>Business rules</strong><span>Services, service area, pricing notes, and answers the AI can safely use.</span></div>
+        <div class="proof-tile"><strong>Booking path</strong><span>Calendar links, staff routing, appointment types, and lead qualification.</span></div>
+        <div class="proof-tile"><strong>Channel launch</strong><span>Phone, SMS, website chat, WhatsApp, Instagram, and portal priority order.</span></div>
+        <div class="proof-tile"><strong>Owner alerts</strong><span>Where summaries should go and what counts as urgent.</span></div>
+      </div>
+    </section>
+
+    <section class="auth-form-wrap">
+      <form name="flowrise-onboarding-intake" method="POST" action="onboarding-complete.html" data-netlify="true" data-netlify-honeypot="bot-field" class="form-panel">
+        <input type="hidden" name="form-name" value="flowrise-onboarding-intake" />
+        <input type="hidden" name="stripe_session_id" data-session-id />
+        <input type="hidden" name="stripe_customer_id" data-customer-id />
+        <input type="hidden" name="stripe_subscription_id" data-subscription-id />
+        <input type="hidden" name="flowrise_plan" data-plan />
+        <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
+
+        <h2>Launch intake</h2>
+        <p>Complete what you know now. Flowrise can fill the gaps during the launch call.</p>
+
+        <label class="field">
+          <span>Business name</span>
+          <input required name="business_name" placeholder="Bright Dental, Studio 22, etc." data-business-name />
+        </label>
+        <label class="field">
+          <span>Website or booking page</span>
+          <input name="website" inputmode="url" placeholder="https://yourbusiness.com" />
+        </label>
+        <label class="field">
+          <span>Main business phone</span>
+          <input required name="business_phone" autocomplete="tel" placeholder="Phone customers call now" />
+        </label>
+        <label class="field">
+          <span>Owner email for summaries</span>
+          <input required type="email" name="owner_email" autocomplete="email" placeholder="owner@business.com" data-owner-email />
+        </label>
+        <label class="field">
+          <span>Primary channels to launch first</span>
+          <select required name="launch_channels">
+            <option value="">Choose priority</option>
+            <option>Phone + SMS</option>
+            <option>Website chat + SMS</option>
+            <option>Phone + SMS + website chat</option>
+            <option>WhatsApp or Instagram first</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Booking or calendar link</span>
+          <input name="calendar_link" inputmode="url" placeholder="Calendly, Google Calendar, booking page, etc." />
+        </label>
+        <label class="field">
+          <span>Services the AI should book or qualify</span>
+          <textarea required name="services" rows="4" placeholder="List the main services, offers, appointment types, or lead categories."></textarea>
+        </label>
+        <label class="field">
+          <span>Hours, service area, and escalation rules</span>
+          <textarea required name="business_rules" rows="4" placeholder="Hours, cities served, urgent cases, questions the AI should hand to a human."></textarea>
+        </label>
+        <label class="field">
+          <span>Anything the AI must never say</span>
+          <textarea name="restricted_answers" rows="3" placeholder="Policies, pricing promises, legal/medical/financial boundaries, etc."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Send launch intake</button>
+          <a class="button button-secondary" href="portal.html">Open portal demo</a>
+        </div>
+        <p class="privacy">This intake is saved through Netlify Forms and attached to the Stripe checkout details when available.</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/flowrise-onboarding.js" defer></script>
+</body>
+</html>
